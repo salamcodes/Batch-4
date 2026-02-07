@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .user-card {
+            background: #ffffff;
+            width: 320px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        #btn {
+            padding: 5px 10px;
+            border: 2px solid black;
+            border-radius: 10px;
+            background-color: gray;
+            color: white;
+            cursor: pointer;
+        }
+
+        .user-card h2 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+
+        .user-info {
+            margin: 8px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="loading"></h1>
+
+    <h1 class="error"></h1>
+
+    <div class="container">
+
+    </div>
+
+
+    <button id="btn" onclick="getUsers()">get User</button>
+
+    <script>
+        let container = document.querySelector('.container');
+        let loading = document.querySelector('.loading');
+        let err = document.querySelector('.error')
+
+
+        async function getUsers() {
+
+
+            try {
+                loading.textContent = 'loading...'
+                let response = await fetch("https://jsonplaceholdertypicode.com/users")
+                let data = await response.json();
+                loading.textContent = " "
+
+                container.innerHTML = data.map((item) => {
+                    return `<h2>${item.name}</h2>
+
+        <div class="user-info">
+            <span class="label">Username: ${item.username}</span> johndoe123
+        </div>
+
+        <div class="user-info">
+            <span class="label">Email:</span>${item.email}
+        </div>
+
+        <div class="user-info">
+            <span class="label">Phone:</span>${item.phone}
+        </div>`
+                })
+
+            } catch (error) {
+                
+                loading.textContent = ""
+                err.textContent = `${error}`
+                
+            }
+
+        }
+    </script>
+</body>
+
+</html>
